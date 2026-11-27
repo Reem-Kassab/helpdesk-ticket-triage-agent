@@ -1,0 +1,116 @@
+
+teams:
+  - team_name: Backend Team
+    responsibility: Backend APIs and databases
+    contact_email: backend@company.com
+
+  - team_name: IT Support Team
+    responsibility: Employee devices and accounts
+    contact_email: itsupport@company.com
+
+  - team_name: Network Team
+    responsibility: Network and VPN connectivity
+    contact_email: network@company.com
+
+  - team_name: Security Team
+    responsibility: Security incidents and vulnerabilities
+    contact_email: security@company.com
+
+  - team_name: DevOps Team
+    responsibility: Cloud infrastructure and deployment
+    contact_email: devops@company.com
+
+
+services:
+  - service_name: Payment API
+    description: Handles customer payment transactions
+    criticality: Critical
+    owner_team: Backend Team
+
+  - service_name: Employee VPN
+    description: Provides secure remote network access
+    criticality: High
+    owner_team: Network Team
+
+  - service_name: Company Email
+    description: Internal and external company email service
+    criticality: High
+    owner_team: IT Support Team
+
+  - service_name: Internal Dashboard
+    description: Internal business monitoring dashboard
+    criticality: Medium
+    owner_team: Backend Team
+
+  - service_name: Cloud Infrastructure
+    description: Hosts production applications and services
+    criticality: Critical
+    owner_team: DevOps Team
+
+  - service_name: Employee Laptops
+    description: Employee workstation devices
+    criticality: Medium
+    owner_team: IT Support Team
+
+  - service_name: Identity and Access
+    description: Authentication and authorization services
+    criticality: High
+    owner_team: Security Team
+
+
+incidents:
+  - incident_code: INC-001
+    service_name: Payment API
+    title: Payment API returning 500 errors
+    description: Customers were unable to complete payments due to internal server errors.
+    root_cause: Database connection pool exhaustion
+    resolution: Increased the connection pool size and restarted application workers.
+
+  - incident_code: INC-002
+    service_name: Payment API
+    title: High payment API latency
+    description: Payment requests were taking longer than expected.
+    root_cause: Slow database queries
+    resolution: Optimized database queries and added missing indexes.
+
+  - incident_code: INC-003
+    service_name: Employee VPN
+    title: Employees unable to connect to VPN
+    description: Remote employees could not establish VPN connections.
+    root_cause: VPN gateway configuration issue
+    resolution: Restored the previous working gateway configuration.
+
+  - incident_code: INC-004
+    service_name: Company Email
+    title: Employees unable to access email
+    description: Multiple employees reported email login failures.
+    root_cause: Expired authentication sessions
+    resolution: Reset affected sessions and restored email access.
+
+  - incident_code: INC-005
+    service_name: Internal Dashboard
+    title: Internal dashboard loading slowly
+    description: Dashboard pages were taking too long to load.
+    root_cause: Inefficient database queries
+    resolution: Optimized query execution and response processing.
+
+  - incident_code: INC-006
+    service_name: Cloud Infrastructure
+    title: Production service unavailable
+    description: Production applications became unavailable.
+    root_cause: Infrastructure resource exhaustion
+    resolution: Scaled infrastructure resources and restored service availability.
+
+  - incident_code: INC-007
+    service_name: Employee Laptops
+    title: Employee laptop unable to boot
+    description: An employee reported that their laptop failed during startup.
+    root_cause: Operating system startup configuration failure
+    resolution: Repaired the boot configuration.
+
+  - incident_code: INC-008
+    service_name: Identity and Access
+    title: Suspicious login attempts
+    description: Multiple login attempts were detected from an unknown source.
+    root_cause: Suspicious authentication activity
+    resolution: Blocked the suspicious source and initiated a security investigation.
