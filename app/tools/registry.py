@@ -1,12 +1,20 @@
 
 from app.tools.incident_tools import search_incidents
 from app.tools.service_tools import lookup_service
-
+from app.schemas.tools import (
+    SearchIncidentsArgs,
+    LookupServiceArgs,
+)
 
 # 1. Python functions available for execution
 TOOL_FUNCTIONS = {
     "search_incidents": search_incidents,
     "lookup_service": lookup_service,
+}
+
+TOOL_ARGUMENT_MODELS = {
+    "search_incidents": SearchIncidentsArgs,
+    "lookup_service": LookupServiceArgs,
 }
 
 
@@ -67,12 +75,17 @@ TOOL_SCHEMAS = [
 
 # 3. Execute a registered tool
 def execute_tool(tool_name: str, arguments: dict):
+
     if tool_name not in TOOL_FUNCTIONS:
         raise ValueError(f"Unknown tool: {tool_name}")
 
     if not isinstance(arguments, dict):
         raise ValueError("Tool arguments must be a dictionary.")
 
+    argument_model = TOOL_ARGUMENT_MODELS[tool_name]
+
+    validated_arguments = argument_model.model_validate(arguments)
+
     tool_function = TOOL_FUNCTIONS[tool_name]
 
-    return tool_function(**arguments)
+    return tool_function(**validated_arguments.model_dump())
