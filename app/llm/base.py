@@ -16,10 +16,10 @@ class ToolCall:
 @dataclass
 class LLMResponse:
     """Standardized response returned by an LLM."""
-
     type: Literal["text", "tool_call"]
     content: str | None = None
     tool_calls: list[ToolCall] | None = None
+    provider_data: Any = None
 
 
 class BaseLLM(ABC):
